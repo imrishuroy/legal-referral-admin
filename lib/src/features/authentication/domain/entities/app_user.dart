@@ -4,13 +4,15 @@ part 'app_user.freezed.dart';
 part 'app_user.g.dart';
 
 @freezed
-class AppUser with _$AppUser {
-  const factory AppUser({
-    required String userId,
-    required String name,
-  }) = _AppUser;
+class User with _$User {
+  const factory User({
+    @JsonKey(name: 'uid')required String userId,
+    @JsonKey(name: 'displayName')required String name,
+    @JsonKey(name: 'email')required String email,
+    @JsonKey(name: 'photoURL')required String profileUrl,
+  }) = _User;
 
 
-  factory AppUser.fromJson(Map<String, dynamic> json) =>
-      _$AppUserFromJson(json);
+  factory User.fromJson(Map<String, dynamic> json) =>
+      _$UserFromJson(json);
 }

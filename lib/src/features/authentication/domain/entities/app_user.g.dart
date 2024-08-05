@@ -6,14 +6,17 @@ part of 'app_user.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$AppUserImpl _$$AppUserImplFromJson(Map<String, dynamic> json) =>
-    _$AppUserImpl(
-      userId: json['userId'] as String,
-      name: json['name'] as String,
+_$UserImpl _$$UserImplFromJson(Map<String, dynamic> json) => _$UserImpl(
+      userId: json['uid'] as String,
+      name: json['displayName'] as String,
+      email: json['email'] as String,
+      profileUrl: json['photoURL'] as String,
     );
 
-Map<String, dynamic> _$$AppUserImplToJson(_$AppUserImpl instance) =>
+Map<String, dynamic> _$$UserImplToJson(_$UserImpl instance) =>
     <String, dynamic>{
-      'userId': instance.userId,
-      'name': instance.name,
+      'uid': instance.userId,
+      'displayName': instance.name,
+      'email': instance.email,
+      'photoURL': instance.profileUrl,
     };

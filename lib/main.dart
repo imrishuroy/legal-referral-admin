@@ -9,10 +9,11 @@ import 'package:legal_referral_admin/src/core/theme/theme.dart';
 
 Future<void> main() async {
   // await dotenv.load(fileName: 'assets/.env');
+  configureDependencies();
   WidgetsFlutterBinding.ensureInitialized();
- await Firebase.initializeApp(
-   options: DefaultFirebaseOptions.currentPlatform,
- );
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   AppLogger.init();
   Bloc.observer = const SimpleBlocObserver();
   runApp(const MyApp());
@@ -26,7 +27,7 @@ class MyApp extends StatelessWidget {
     final appRouter = AppRouter();
     return ScreenUtilInit(
       // designSize: const Size(375, 812),
-        designSize: const Size(1440, 1024),
+      designSize: const Size(1440, 1024),
       minTextAdapt: true,
       splitScreenMode: true,
       builder: (context, child) {

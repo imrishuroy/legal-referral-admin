@@ -6,3 +6,12 @@ abstract class AuthenticationEvent extends Equatable {
   @override
   List<Object> get props => [];
 }
+
+class AdminSignUp extends AuthenticationEvent {
+  const AdminSignUp({
+    required this.email,
+    required this.password,
+  });
+  final String email;
+  final String password;
+}

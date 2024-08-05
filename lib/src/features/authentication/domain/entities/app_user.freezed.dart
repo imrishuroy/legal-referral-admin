@@ -14,32 +14,42 @@ T _$identity<T>(T value) => value;
 final _privateConstructorUsedError = UnsupportedError(
     'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
-AppUser _$AppUserFromJson(Map<String, dynamic> json) {
-  return _AppUser.fromJson(json);
+User _$UserFromJson(Map<String, dynamic> json) {
+  return _User.fromJson(json);
 }
 
 /// @nodoc
-mixin _$AppUser {
+mixin _$User {
+  @JsonKey(name: 'uid')
   String get userId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'displayName')
   String get name => throw _privateConstructorUsedError;
+  @JsonKey(name: 'email')
+  String get email => throw _privateConstructorUsedError;
+  @JsonKey(name: 'photoURL')
+  String get profileUrl => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
-  $AppUserCopyWith<AppUser> get copyWith => throw _privateConstructorUsedError;
+  $UserCopyWith<User> get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class $AppUserCopyWith<$Res> {
-  factory $AppUserCopyWith(AppUser value, $Res Function(AppUser) then) =
-      _$AppUserCopyWithImpl<$Res, AppUser>;
+abstract class $UserCopyWith<$Res> {
+  factory $UserCopyWith(User value, $Res Function(User) then) =
+      _$UserCopyWithImpl<$Res, User>;
   @useResult
-  $Res call({String userId, String name});
+  $Res call(
+      {@JsonKey(name: 'uid') String userId,
+      @JsonKey(name: 'displayName') String name,
+      @JsonKey(name: 'email') String email,
+      @JsonKey(name: 'photoURL') String profileUrl});
 }
 
 /// @nodoc
-class _$AppUserCopyWithImpl<$Res, $Val extends AppUser>
-    implements $AppUserCopyWith<$Res> {
-  _$AppUserCopyWithImpl(this._value, this._then);
+class _$UserCopyWithImpl<$Res, $Val extends User>
+    implements $UserCopyWith<$Res> {
+  _$UserCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
   final $Val _value;
@@ -51,6 +61,8 @@ class _$AppUserCopyWithImpl<$Res, $Val extends AppUser>
   $Res call({
     Object? userId = null,
     Object? name = null,
+    Object? email = null,
+    Object? profileUrl = null,
   }) {
     return _then(_value.copyWith(
       userId: null == userId
@@ -61,26 +73,37 @@ class _$AppUserCopyWithImpl<$Res, $Val extends AppUser>
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
               as String,
+      email: null == email
+          ? _value.email
+          : email // ignore: cast_nullable_to_non_nullable
+              as String,
+      profileUrl: null == profileUrl
+          ? _value.profileUrl
+          : profileUrl // ignore: cast_nullable_to_non_nullable
+              as String,
     ) as $Val);
   }
 }
 
 /// @nodoc
-abstract class _$$AppUserImplCopyWith<$Res> implements $AppUserCopyWith<$Res> {
-  factory _$$AppUserImplCopyWith(
-          _$AppUserImpl value, $Res Function(_$AppUserImpl) then) =
-      __$$AppUserImplCopyWithImpl<$Res>;
+abstract class _$$UserImplCopyWith<$Res> implements $UserCopyWith<$Res> {
+  factory _$$UserImplCopyWith(
+          _$UserImpl value, $Res Function(_$UserImpl) then) =
+      __$$UserImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String userId, String name});
+  $Res call(
+      {@JsonKey(name: 'uid') String userId,
+      @JsonKey(name: 'displayName') String name,
+      @JsonKey(name: 'email') String email,
+      @JsonKey(name: 'photoURL') String profileUrl});
 }
 
 /// @nodoc
-class __$$AppUserImplCopyWithImpl<$Res>
-    extends _$AppUserCopyWithImpl<$Res, _$AppUserImpl>
-    implements _$$AppUserImplCopyWith<$Res> {
-  __$$AppUserImplCopyWithImpl(
-      _$AppUserImpl _value, $Res Function(_$AppUserImpl) _then)
+class __$$UserImplCopyWithImpl<$Res>
+    extends _$UserCopyWithImpl<$Res, _$UserImpl>
+    implements _$$UserImplCopyWith<$Res> {
+  __$$UserImplCopyWithImpl(_$UserImpl _value, $Res Function(_$UserImpl) _then)
       : super(_value, _then);
 
   @pragma('vm:prefer-inline')
@@ -88,8 +111,10 @@ class __$$AppUserImplCopyWithImpl<$Res>
   $Res call({
     Object? userId = null,
     Object? name = null,
+    Object? email = null,
+    Object? profileUrl = null,
   }) {
-    return _then(_$AppUserImpl(
+    return _then(_$UserImpl(
       userId: null == userId
           ? _value.userId
           : userId // ignore: cast_nullable_to_non_nullable
@@ -98,68 +123,102 @@ class __$$AppUserImplCopyWithImpl<$Res>
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
               as String,
+      email: null == email
+          ? _value.email
+          : email // ignore: cast_nullable_to_non_nullable
+              as String,
+      profileUrl: null == profileUrl
+          ? _value.profileUrl
+          : profileUrl // ignore: cast_nullable_to_non_nullable
+              as String,
     ));
   }
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$AppUserImpl implements _AppUser {
-  const _$AppUserImpl({required this.userId, required this.name});
+class _$UserImpl implements _User {
+  const _$UserImpl(
+      {@JsonKey(name: 'uid') required this.userId,
+      @JsonKey(name: 'displayName') required this.name,
+      @JsonKey(name: 'email') required this.email,
+      @JsonKey(name: 'photoURL') required this.profileUrl});
 
-  factory _$AppUserImpl.fromJson(Map<String, dynamic> json) =>
-      _$$AppUserImplFromJson(json);
+  factory _$UserImpl.fromJson(Map<String, dynamic> json) =>
+      _$$UserImplFromJson(json);
 
   @override
+  @JsonKey(name: 'uid')
   final String userId;
   @override
+  @JsonKey(name: 'displayName')
   final String name;
+  @override
+  @JsonKey(name: 'email')
+  final String email;
+  @override
+  @JsonKey(name: 'photoURL')
+  final String profileUrl;
 
   @override
   String toString() {
-    return 'AppUser(userId: $userId, name: $name)';
+    return 'User(userId: $userId, name: $name, email: $email, profileUrl: $profileUrl)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$AppUserImpl &&
+            other is _$UserImpl &&
             (identical(other.userId, userId) || other.userId == userId) &&
-            (identical(other.name, name) || other.name == name));
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.email, email) || other.email == email) &&
+            (identical(other.profileUrl, profileUrl) ||
+                other.profileUrl == profileUrl));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(runtimeType, userId, name);
+  int get hashCode => Object.hash(runtimeType, userId, name, email, profileUrl);
 
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
-  _$$AppUserImplCopyWith<_$AppUserImpl> get copyWith =>
-      __$$AppUserImplCopyWithImpl<_$AppUserImpl>(this, _$identity);
+  _$$UserImplCopyWith<_$UserImpl> get copyWith =>
+      __$$UserImplCopyWithImpl<_$UserImpl>(this, _$identity);
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$AppUserImplToJson(
+    return _$$UserImplToJson(
       this,
     );
   }
 }
 
-abstract class _AppUser implements AppUser {
-  const factory _AppUser(
-      {required final String userId,
-      required final String name}) = _$AppUserImpl;
+abstract class _User implements User {
+  const factory _User(
+          {@JsonKey(name: 'uid') required final String userId,
+          @JsonKey(name: 'displayName') required final String name,
+          @JsonKey(name: 'email') required final String email,
+          @JsonKey(name: 'photoURL') required final String profileUrl}) =
+      _$UserImpl;
 
-  factory _AppUser.fromJson(Map<String, dynamic> json) = _$AppUserImpl.fromJson;
+  factory _User.fromJson(Map<String, dynamic> json) = _$UserImpl.fromJson;
 
   @override
+  @JsonKey(name: 'uid')
   String get userId;
   @override
+  @JsonKey(name: 'displayName')
   String get name;
   @override
+  @JsonKey(name: 'email')
+  String get email;
+  @override
+  @JsonKey(name: 'photoURL')
+  String get profileUrl;
+  @override
   @JsonKey(ignore: true)
-  _$$AppUserImplCopyWith<_$AppUserImpl> get copyWith =>
+  _$$UserImplCopyWith<_$UserImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }

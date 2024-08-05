@@ -17,7 +17,7 @@ const _routeAnimationDuration = 1;
 class AppRouter {
   GoRouter router = GoRouter(
     navigatorKey: _rootNavigatorKey,
-    initialLocation: '/verification',
+    initialLocation: '/login',
     // initialLocation: '/login',
     routes: [
       GoRoute(
