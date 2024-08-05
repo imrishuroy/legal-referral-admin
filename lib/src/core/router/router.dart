@@ -5,10 +5,8 @@ import 'package:legal_referral_admin/src/features/attorney/presentation/pages/at
 import 'package:legal_referral_admin/src/features/attorney/presentation/pages/faq_page.dart';
 import 'package:legal_referral_admin/src/features/attorney/presentation/pages/referrals_page.dart';
 import 'package:legal_referral_admin/src/features/authentication/presentation/pages/login_page.dart';
+import 'package:legal_referral_admin/src/features/license_verification/presentation/presentation.dart';
 import 'package:legal_referral_admin/src/features/users/presentation/pages/users_page.dart';
-import 'package:legal_referral_admin/src/features/verification/presentation/pages/verification_page.dart';
-
-// import 'package:legal_referral_admin/src/features/authentication/presentation/pages/login_page.dart';
 
 final _rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'parent');
 
@@ -35,10 +33,10 @@ class AppRouter {
       ),
       GoRoute(
         path: '/verification',
-        name: VerificationPage.name,
+        name: LicenseVerificationPage.name,
         parentNavigatorKey: _rootNavigatorKey,
         pageBuilder: (context, state) => CustomTransitionPage(
-          child: const VerificationPage(currentIndex: 0),
+          child: const LicenseVerificationPage(currentIndex: 0),
           transitionDuration: const Duration(
             seconds: _routeAnimationDuration,
           ),

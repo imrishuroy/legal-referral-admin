@@ -81,4 +81,7 @@ class IconStringConstants {
   static const String appleIcon = 'assets/icons/apple.svg';
   static const String facebookIcon = 'assets/icons/facebook.svg';
   static const String linkedinIcon = 'assets/icons/linkedin.svg';
+
+  static const avatarRemotePlaceholder =
+      'https://media.istockphoto.com/id/1214428300/vector/default-profile-picture-avatar-photo-placeholder-vector-illustration.jpg?s=612x612&w=0&k=20&c=vftMdLhldDx9houN4V-g3C9k0xl6YeBcoB_Rk6Trce0=';
 }
