@@ -30,12 +30,8 @@ class AttorneyDetails extends StatelessWidget {
       ),
       columns: _buildColumns(),
       rows: _buildRows(),
-      onChanged: (PlutoGridOnChangedEvent event) {
-        print(event);
-      },
-      onLoaded: (PlutoGridOnLoadedEvent event) {
-        print(event);
-      },
+      onChanged: (PlutoGridOnChangedEvent event) {},
+      onLoaded: (PlutoGridOnLoadedEvent event) {},
     );
   }
 }

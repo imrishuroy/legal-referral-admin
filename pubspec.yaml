@@ -1,7 +1,7 @@
 name: legal_referral_admin
-description: "A new Flutter project."
+description: "Admin app for Legal Referral"
 
-publish_to: 'none' 
+publish_to: 'none'
 
 version: 1.0.0+1
 
@@ -11,7 +11,9 @@ environment:
 dependencies:
   aligned_dialog: ^0.0.7
   any_link_preview: ^3.0.2
+  bloc_concurrency: ^0.2.5
   cached_network_image: ^3.3.1
+  dartz: ^0.10.1
   dio: ^5.4.0
   dropdown_button2: ^2.3.9
   equatable: ^2.0.5
@@ -37,9 +39,11 @@ dependencies:
   json_annotation: ^4.8.1
   logger: ^2.2.0
   pluto_grid: ^8.0.0
+  pretty_dio_logger: ^1.4.0
   retrofit: ^4.1.0
   shared_preferences: ^2.2.2
   shimmer: ^3.0.0
+  stream_transform: ^2.1.0
   timeago: ^3.6.0
   toastification: ^2.0.0
   url_launcher: ^6.2.2
@@ -57,7 +61,6 @@ dev_dependencies:
 dependency_overrides:
   dio: ^5.4.0
   http: ^1.2.0
-
 
 flutter:
   uses-material-design: true

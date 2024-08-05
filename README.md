@@ -1,16 +1,23 @@
-# legal_referral_admin
+## Legal Referral Admin
 
-A new Flutter project.
+## Merge a local branch with a remote branch
+    git merge origin/aRemoteBranch
+    
+## Abort a rebase    
+    git rebase --abort
 
-## Getting Started
+## Reset a commit
+    git reset --hard HEAD@{1}   
 
-This project is a starting point for a Flutter application.
+## Generate Code
+    dart run build_runner build --delete-conflicting-outputs
 
-A few resources to get you started if this is your first Flutter project:
+## Build APK
+    flutter build apk --release --no-tree-shake-icons
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Web HTML Render
+    flutter run -d chrome --web-renderer html
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Build Runner Clean
+dart run build_runner clean
+

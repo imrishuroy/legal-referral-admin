@@ -1,29 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:legal_referral_admin/src/core/constants/colors.dart';
+import 'package:legal_referral_admin/src/core/constants/constants.dart';
+import 'package:legal_referral_admin/src/core/utils/utils.dart';
+import 'package:legal_referral_admin/src/features/license_verification/domain/domain.dart';
 
-class LicenseDetails extends StatelessWidget {
-  const LicenseDetails({
-    required this.attorneyName,
-    required this.attorneyProfile,
-    required this.licenseNum,
-    required this.state,
-    required this.issueDate,
-    required this.submissionDate,
+class LicenseVerificationUserTile extends StatelessWidget {
+  const LicenseVerificationUserTile({
+    required this.onTap,
+    required this.user,
     super.key,
-    this.onTap,
   });
-  final String attorneyName;
-  final String attorneyProfile;
-  final String licenseNum;
-  final String state;
-  final String issueDate;
-  final String submissionDate;
-  final Function()? onTap;
+
+  final VoidCallback onTap;
+  final LicenseVerificationUser? user;
+
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    return GestureDetector(
+    final name = '${user?.firstName} ${user?.lastName}';
+
+    return InkWell(
       onTap: onTap,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -33,24 +29,25 @@ class LicenseDetails extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                attorneyName,
+                name,
                 style: textTheme.titleLarge,
               ),
               Text(
-                licenseNum,
+                user?.licenseNumber ?? '',
                 style: textTheme.titleLarge,
               ),
               Text(
-                state,
+                user?.issueState ?? '',
                 style: textTheme.titleLarge,
               ),
               Text(
-                issueDate,
+                DateTimeUtil.getFormattedDate(user?.issueDate),
                 style: textTheme.titleLarge,
               ),
               SizedBox(height: 16.h),
               Text(
-                'Submission Date: $submissionDate',
+                'Submission Date: '
+                '${DateTimeUtil.getFormattedDate(user?.joinDate)}',
                 style: textTheme.bodyLarge
                     ?.copyWith(color: LegalReferralColors.charcoalgrey500),
               ),
@@ -58,8 +55,8 @@ class LicenseDetails extends StatelessWidget {
           ),
           CircleAvatar(
             radius: 36.h,
-            backgroundImage: AssetImage(
-              attorneyProfile,
+            backgroundImage: NetworkImage(
+              user?.avatarUrl ?? IconStringConstants.avatarRemotePlaceholder,
             ),
           ),
         ],
