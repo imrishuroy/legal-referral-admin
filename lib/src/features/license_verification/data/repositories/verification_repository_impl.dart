@@ -62,8 +62,9 @@ class VerificationRepositoryImpl extends LicenseVerificationRepository {
   }
 
   @override
-  Future<Either<Failure, ResponseMsg>> approveLicense(
-      {required String userId}) async {
+  Future<Either<Failure, ResponseMsg>> approveLicense({
+    required String userId,
+  }) async {
     try {
       final res = await _verificationDataSource.approveLicense(
         userId: userId,
@@ -81,8 +82,9 @@ class VerificationRepositoryImpl extends LicenseVerificationRepository {
   }
 
   @override
-  Future<Either<Failure, ResponseMsg>> rejectLicense(
-      {required String userId}) async {
+  Future<Either<Failure, ResponseMsg>> rejectLicense({
+    required String userId,
+  }) async {
     try {
       final res = await _verificationDataSource.rejectLicense(
         userId: userId,

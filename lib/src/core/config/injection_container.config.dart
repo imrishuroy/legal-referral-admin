@@ -11,6 +11,7 @@
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 
+import '../../features/auth/presentation/bloc/auth_bloc.dart' as _i797;
 import '../../features/license_verification/data/data.dart' as _i525;
 import '../../features/license_verification/data/datasources/license_verification_datasource.dart'
     as _i172;
@@ -37,6 +38,7 @@ extension GetItInjectableX on _i174.GetIt {
     );
     final aPIClientModule = _$APIClientModule();
     gh.singleton<_i855.APIClient>(() => aPIClientModule.apiClient());
+    gh.lazySingleton<_i797.AuthBloc>(() => _i797.AuthBloc());
     gh.singleton<_i172.VerificationDataSource>(
         () => _i172.VerificationDataSource(apiClient: gh<_i855.APIClient>()));
     gh.lazySingleton<_i338.LicenseVerificationRepository>(() =>

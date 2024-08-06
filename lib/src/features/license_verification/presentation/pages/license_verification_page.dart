@@ -100,10 +100,6 @@ class _LicenseVerificationPageState extends State<LicenseVerificationPage> {
                         ),
                         SizedBox(height: 16.h),
                         VerificationUsersList(
-                          // users:
-                          //     state.currentTab == LicenseVerificationTab.pending
-                          //         ? state.unverifiedUsers
-                          //         : state.verifiedUsers,
                           verificationBloc: _verificationBloc,
                           onUserSelected: (index) {
                             _verificationBloc.add(

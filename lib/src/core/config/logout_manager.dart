@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:legal_referral_admin/src/core/config/config.dart';
 import 'package:legal_referral_admin/src/core/router/router.dart';
+import 'package:legal_referral_admin/src/features/auth/presentation/presentation.dart';
 
 class LogoutManager {
   factory LogoutManager() => LogoutManager._internal();
   LogoutManager._internal();
 
   static Future<void> performLogout() async {
-    // TODO: implement logout
-    // final authBloc = getIt<AuthBloc>();
-    // authBloc.add(AuthSignOutRequested());
+    final authBloc = getIt<AuthBloc>();
+    authBloc.add(AuthSignOutRequested());
 
     final navigatorKeyContext =
         AppRouter().router.routerDelegate.navigatorKey.currentContext;

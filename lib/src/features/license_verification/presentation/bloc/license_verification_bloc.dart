@@ -192,14 +192,9 @@ class VerificationBloc extends Bloc<VerificationEvent, VerificationState> {
     UserSelected event,
     Emitter<VerificationState> emit,
   ) async {
-    // final users = state.currentTab == VerificationTab.pending
-    //     ? state.unverifiedUsers
-    //     : state.verifiedUsers;
-
     emit(
       state.copyWith(
         selectedIndex: event.index,
-        //selectedUser: users[event.index],
       ),
     );
   }
@@ -216,7 +211,6 @@ class VerificationBloc extends Bloc<VerificationEvent, VerificationState> {
 
     emit(state.copyWith(status: LicenseVerificationStatus.loading));
     final res = await _verificationUsecase.approveLicense(
-      // userId: state.selectedUser!.userId,
       userId: selectedUsers.userId,
     );
 

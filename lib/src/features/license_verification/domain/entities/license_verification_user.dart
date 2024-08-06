@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:legal_referral_admin/src/features/authentication/domain/domain.dart';
+import 'package:legal_referral_admin/src/features/auth/domain/domain.dart';
 
 part 'license_verification_user.freezed.dart';
 part 'license_verification_user.g.dart';

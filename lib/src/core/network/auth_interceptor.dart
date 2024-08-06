@@ -34,12 +34,6 @@ class AuthInterceptor extends Interceptor {
     Response response,
     ResponseInterceptorHandler handler,
   ) async {
-    // final prefs = getIt<SharedPreferences>();
-    // final refreshToken = response.headers.value('token');
-    // if (refreshToken != null) {
-    //   prefs.setString('accessToken', refreshToken);
-    // }
-
     if (response.statusCode == 401) {
       await LogoutManager.performLogout();
     }
