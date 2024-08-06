@@ -1,19 +1,32 @@
+import 'package:dio/dio.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:legal_referral_admin/firebase_options.dart';
 import 'package:legal_referral_admin/src/core/config/config.dart';
+import 'package:legal_referral_admin/src/core/network/network.dart';
 import 'package:legal_referral_admin/src/core/router/router.dart';
 import 'package:legal_referral_admin/src/core/theme/theme.dart';
+import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 Future<void> main() async {
-  // await dotenv.load(fileName: 'assets/.env');
   configureDependencies();
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
+
+  getIt<Dio>().interceptors.addAll([
+    AuthInterceptor(),
+    PrettyDioLogger(
+      requestHeader: true,
+      requestBody: true,
+      responseHeader: true,
+    ),
+  ]);
+  await SharedPrefs.init();
+
   AppLogger.init();
   Bloc.observer = const SimpleBlocObserver();
   runApp(const MyApp());

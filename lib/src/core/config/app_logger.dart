@@ -7,21 +7,21 @@ class AppLogger {
 
   static void init() {
     _logger ??= Logger(
-        printer: PrettyPrinter(
-          methodCount: 0,
-          errorMethodCount: 5,
-          lineLength: 50,
-          printTime: true,
-          levelColors: {
-            // Level.trace: AnsiColor.fg(AnsiColor.grey(0.5)),
-            // Level.debug: AnsiColor.fg(AnsiColor.fg(5)),
-            // Level.info: AnsiColor.fg(AnsiColor.green(0.5)),
-            // Level.warning: AnsiColor.fg(AnsiColor.yellow(0.5)),
-            // Level.error: AnsiColor.fg(AnsiColor.red(0.5)),
-            // Level.fatal: AnsiColor.fg(AnsiColor.magenta(0.5)),
-          },
-        ),
-        );
+      printer: PrettyPrinter(
+        methodCount: 0,
+        errorMethodCount: 5,
+        lineLength: 50,
+        dateTimeFormat: DateTimeFormat.dateAndTime,
+        levelColors: {
+          // Level.trace: AnsiColor.fg(AnsiColor.grey(0.5)),
+          // Level.debug: AnsiColor.fg(AnsiColor.fg(5)),
+          // Level.info: AnsiColor.fg(AnsiColor.green(0.5)),
+          // Level.warning: AnsiColor.fg(AnsiColor.yellow(0.5)),
+          // Level.error: AnsiColor.fg(AnsiColor.red(0.5)),
+          // Level.fatal: AnsiColor.fg(AnsiColor.magenta(0.5)),
+        },
+      ),
+    );
   }
 
   static void info(dynamic message) {

@@ -4,11 +4,10 @@ import 'package:legal_referral_admin/src/features/attorney/presentation/pages/ad
 import 'package:legal_referral_admin/src/features/attorney/presentation/pages/attorney_page.dart';
 import 'package:legal_referral_admin/src/features/attorney/presentation/pages/faq_page.dart';
 import 'package:legal_referral_admin/src/features/attorney/presentation/pages/referrals_page.dart';
-import 'package:legal_referral_admin/src/features/authentication/presentation/pages/login_page.dart';
+import 'package:legal_referral_admin/src/features/auth/presentation/pages/signin_page.dart';
+import 'package:legal_referral_admin/src/features/auth/presentation/pages/splash_page.dart';
+import 'package:legal_referral_admin/src/features/license_verification/presentation/presentation.dart';
 import 'package:legal_referral_admin/src/features/users/presentation/pages/users_page.dart';
-import 'package:legal_referral_admin/src/features/verification/presentation/pages/verification_page.dart';
-
-// import 'package:legal_referral_admin/src/features/authentication/presentation/pages/login_page.dart';
 
 final _rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'parent');
 
@@ -17,15 +16,27 @@ const _routeAnimationDuration = 1;
 class AppRouter {
   GoRouter router = GoRouter(
     navigatorKey: _rootNavigatorKey,
-    initialLocation: '/login',
-    // initialLocation: '/login',
+    initialLocation: '/',
     routes: [
       GoRoute(
-        path: '/login',
-        name: LoginPage.name,
+        path: '/',
+        name: SplashPage.name,
         parentNavigatorKey: _rootNavigatorKey,
         pageBuilder: (context, state) => CustomTransitionPage(
-          child: const LoginPage(),
+          child: const SplashPage(),
+          transitionDuration: const Duration(
+            seconds: _routeAnimationDuration,
+          ),
+          transitionsBuilder: (_, a, __, c) =>
+              FadeTransition(opacity: a, child: c),
+        ),
+      ),
+      GoRoute(
+        path: '/signin',
+        name: SignInPage.name,
+        parentNavigatorKey: _rootNavigatorKey,
+        pageBuilder: (context, state) => CustomTransitionPage(
+          child: const SignInPage(),
           transitionDuration: const Duration(
             seconds: _routeAnimationDuration,
           ),
@@ -35,10 +46,10 @@ class AppRouter {
       ),
       GoRoute(
         path: '/verification',
-        name: VerificationPage.name,
+        name: LicenseVerificationPage.name,
         parentNavigatorKey: _rootNavigatorKey,
         pageBuilder: (context, state) => CustomTransitionPage(
-          child: const VerificationPage(currentIndex: 0),
+          child: const LicenseVerificationPage(currentIndex: 0),
           transitionDuration: const Duration(
             seconds: _routeAnimationDuration,
           ),

@@ -1,17 +1,17 @@
-// import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 
-// part 'response_message.g.dart';
+part 'response_message.g.dart';
 
-// @JsonSerializable()
-// class ResponseMsg {
-//   ResponseMsg({
-//     required this.message,
-//   });
+@JsonSerializable()
+class ResponseMsg {
+  ResponseMsg({
+    required this.message,
+  });
 
-//   factory ResponseMsg.fromJson(Map<String, dynamic> json) =>
-//       _$ResponseMsgFromJson(json);
+  factory ResponseMsg.fromJson(Map<String, dynamic> json) =>
+      _$ResponseMsgFromJson(json);
 
-//   final String message;
+  final String message;
 
-//   Map<String, dynamic> toJson() => _$ResponseMsgToJson(this);
-// }
+  Map<String, dynamic> toJson() => _$ResponseMsgToJson(this);
+}

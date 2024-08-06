@@ -9,7 +9,10 @@ class DateTimeUtil {
     return dateTime.toLocal();
   }
 
-  static String getFormattedTime(DateTime dateTime) {
+  static String getFormattedTime(DateTime? dateTime) {
+    if (dateTime == null) {
+      return '';
+    }
     final date = convertUtcToLocal(dateTime);
     final outputDateFormat = DateFormat('hh:mm a');
     return outputDateFormat.format(date);
@@ -33,7 +36,10 @@ class DateTimeUtil {
     return outputDateFormat.format(dateTime);
   }
 
-  static String getFormattedDate(DateTime dateTime) {
+  static String getFormattedDate(DateTime? dateTime) {
+    if (dateTime == null) {
+      return '';
+    }
     final outputDateFormat = DateFormat(
       'dd/MM/yyyy',
     );

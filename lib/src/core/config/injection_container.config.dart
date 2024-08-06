@@ -8,20 +8,22 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'package:firebase_auth/firebase_auth.dart' as _i59;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 
-import '../../features/authentication/data/datasources/auth_datasource.dart'
-    as _i386;
-import '../../features/authentication/data/repositories/auth_repo_impl.dart'
-    as _i836;
-import '../../features/authentication/domain/repositories/auth_repository.dart'
-    as _i742;
-import '../../features/authentication/domain/usecases/auth_usecase.dart'
-    as _i639;
-import '../../features/authentication/presentation/bloc/authentication_bloc.dart'
-    as _i1038;
+import '../../features/auth/presentation/bloc/auth_bloc.dart' as _i797;
+import '../../features/license_verification/data/data.dart' as _i525;
+import '../../features/license_verification/data/datasources/license_verification_datasource.dart'
+    as _i172;
+import '../../features/license_verification/data/repositories/verification_repository_impl.dart'
+    as _i392;
+import '../../features/license_verification/domain/domain.dart' as _i338;
+import '../../features/license_verification/domain/usecases/verification_usecase.dart'
+    as _i641;
+import '../../features/license_verification/presentation/bloc/license_verification_bloc.dart'
+    as _i787;
+import '../network/network.dart' as _i855;
+import 'api_client_module.dart' as _i430;
 
 extension GetItInjectableX on _i174.GetIt {
 // initializes the registration of main-scope dependencies inside of GetIt
@@ -34,14 +36,24 @@ extension GetItInjectableX on _i174.GetIt {
       environment,
       environmentFilter,
     );
-    gh.factory<_i386.AuthDatasource>(
-        () => _i386.AuthDatasource(firebaseAuth: gh<_i59.FirebaseAuth>()));
-    gh.lazySingleton<_i742.AuthRepository>(
-        () => _i836.AuthRepoImpl(authDataSource: gh<_i386.AuthDatasource>()));
-    gh.lazySingleton<_i639.AuthUsecase>(
-        () => _i639.AuthUsecase(authRepository: gh<_i742.AuthRepository>()));
-    gh.lazySingleton<_i1038.AuthenticationBloc>(
-        () => _i1038.AuthenticationBloc(authUseCase: gh<_i639.AuthUsecase>()));
+    final aPIClientModule = _$APIClientModule();
+    gh.singleton<_i855.APIClient>(() => aPIClientModule.apiClient());
+    gh.lazySingleton<_i797.AuthBloc>(() => _i797.AuthBloc());
+    gh.singleton<_i172.VerificationDataSource>(
+        () => _i172.VerificationDataSource(apiClient: gh<_i855.APIClient>()));
+    gh.lazySingleton<_i338.LicenseVerificationRepository>(() =>
+        _i392.VerificationRepositoryImpl(
+            verificationDataSource: gh<_i525.VerificationDataSource>()));
+    gh.factory<String>(
+      () => aPIClientModule.baseUrl,
+      instanceName: 'baseUrl',
+    );
+    gh.lazySingleton<_i641.VerificationUsecase>(() => _i641.VerificationUsecase(
+        verificationRepository: gh<_i338.LicenseVerificationRepository>()));
+    gh.factory<_i787.VerificationBloc>(() => _i787.VerificationBloc(
+        verificationUsecase: gh<_i338.VerificationUsecase>()));
     return this;
   }
 }
+
+class _$APIClientModule extends _i430.APIClientModule {}
