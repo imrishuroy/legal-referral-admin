@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:legal_referral_admin/src/core/common_widgets/common_widgets.dart';
+import 'package:legal_referral_admin/src/core/common_widgets/widgets.dart';
 import 'package:legal_referral_admin/src/core/constants/constants.dart';
 import 'package:legal_referral_admin/src/core/validators/validators.dart';
 import 'package:legal_referral_admin/src/features/auth/presentation/presentation.dart';
@@ -11,6 +11,7 @@ class SignInForm extends StatefulWidget {
     super.key,
   });
   final AuthBloc authenticationBloc;
+
   @override
   State<SignInForm> createState() => _SignInFormState();
 }
@@ -19,17 +20,6 @@ class _SignInFormState extends State<SignInForm> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   final _signForm = GlobalKey<FormState>();
-
-  void _validate() {
-    if (_signForm.currentState?.validate() ?? false) {
-      widget.authenticationBloc.add(
-        AuthSignedIn(
-          email: _emailController.text,
-          password: _passwordController.text,
-        ),
-      );
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -81,26 +71,28 @@ class _SignInFormState extends State<SignInForm> {
                 labelText: 'Password',
                 validator: (value) => Validator.validatePassword(value),
               ),
-              SizedBox(height: 8.h),
-              Align(
-                alignment: Alignment.centerRight,
-                child: CustomTextButton(
-                  style: textTheme.bodyLarge?.copyWith(
-                    color: LegalReferralColors.darkGrey400,
-                  ),
-                  text: 'Forgot Password',
-                  onPressed: () {},
-                ),
-              ),
               SizedBox(height: 24.h),
               CustomElevatedButton(
                 text: 'Login',
-                onTap: _validate,
+                onTap: _login,
+                isLoading: widget.authenticationBloc.state.status ==
+                    AuthStatus.loading,
               ),
             ],
           ),
         ),
       ),
     );
+  }
+
+  void _login() {
+    if (_signForm.currentState?.validate() ?? false) {
+      widget.authenticationBloc.add(
+        AuthSignedIn(
+          email: _emailController.text,
+          password: _passwordController.text,
+        ),
+      );
+    }
   }
 }
