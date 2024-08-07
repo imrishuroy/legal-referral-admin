@@ -14,7 +14,7 @@ import 'package:toastification/toastification.dart';
 class SignInPage extends StatefulWidget {
   const SignInPage({super.key});
 
-  static const String name = 'loginPage';
+  static const String name = 'SignInPage';
 
   @override
   State<SignInPage> createState() => _SignInPageState();

@@ -26,6 +26,7 @@ Future<void> main() async {
     ),
   ]);
   await SharedPrefs.init();
+  // await SharedPrefs.clear();
 
   AppLogger.init();
   Bloc.observer = const SimpleBlocObserver();
