@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:legal_referral_admin/src/core/config/config.dart';
+import 'package:legal_referral_admin/src/features/attorney/domain/domain.dart';
 import 'package:legal_referral_admin/src/features/license_verification/domain/domain.dart';
 import 'package:retrofit/retrofit.dart';
 
@@ -35,5 +36,11 @@ abstract class APIClient {
   @PUT('/users/{userid}/reject-license')
   Future<ResponseMsg> rejectLicense(
     @Path('userid') String userId,
+  );
+
+  @GET('/attorneys')
+  Future<List<Attorney>> fetchAttorneys(
+    @Query('limit') int limit,
+    @Query('offset') int offset,
   );
 }

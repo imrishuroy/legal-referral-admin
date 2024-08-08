@@ -6,3 +6,5 @@ abstract class AttorneyEvent extends Equatable {
   @override
   List<Object> get props => [];
 }
+
+class AttorneysFetched extends AttorneyEvent {}
