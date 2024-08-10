@@ -7,7 +7,7 @@ import 'package:legal_referral_admin/src/features/attorney/domain/domain.dart';
 part 'attorney_event.dart';
 part 'attorney_state.dart';
 
-const _limit = 10;
+const _limit = 100;
 
 @injectable
 class AttorneyBloc extends Bloc<AttorneyEvent, AttorneyState> {
