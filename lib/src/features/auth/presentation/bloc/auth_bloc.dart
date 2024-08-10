@@ -36,12 +36,45 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       ),
     );
 
-    final userCredential = await _firebaseAuth.signInWithEmailAndPassword(
-      email: event.email,
-      password: event.password,
-    );
+    try {
+      final userCredential = await _firebaseAuth.signInWithEmailAndPassword(
+        email: event.email,
+        password: event.password,
+      );
 
-    if (userCredential.user == null || userCredential.user?.email == null) {
+      if (userCredential.user == null || userCredential.user?.email == null) {
+        emit(
+          state.copyWith(
+            status: AuthStatus.failure,
+            failure: const Failure(
+              message: 'Failed to sign in',
+            ),
+          ),
+        );
+        return;
+      }
+
+      final idToken = await userCredential.user?.getIdToken();
+      if (idToken != null) {
+        AppLogger.info('Sign In - Token: $idToken');
+        await SharedPrefs.setToken(token: idToken);
+      }
+
+      emit(
+        state.copyWith(
+          status: AuthStatus.signedIn,
+        ),
+      );
+    } on FirebaseAuthException catch (error) {
+      emit(
+        state.copyWith(
+          status: AuthStatus.failure,
+          failure: Failure(
+            message: error.message ?? 'Failed to sign in',
+          ),
+        ),
+      );
+    } catch (error) {
       emit(
         state.copyWith(
           status: AuthStatus.failure,
@@ -50,20 +83,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
           ),
         ),
       );
-      return;
     }
-
-    final idToken = await userCredential.user?.getIdToken();
-    if (idToken != null) {
-      AppLogger.info('Sign In - Token: $idToken');
-      await SharedPrefs.setToken(token: idToken);
-    }
-
-    emit(
-      state.copyWith(
-        status: AuthStatus.signedIn,
-      ),
-    );
   }
 
   Future<void> _onAuthSignOutRequested(
