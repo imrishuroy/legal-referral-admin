@@ -15,7 +15,7 @@ class AttorneyRepositoryImpl extends AttorneyRepository {
   final AttorneyDatasource _attorneyDatasource;
 
   @override
-  Future<Either<Failure, List<Attorney>>> fetchAttorneys({
+  Future<Either<Failure, List<Attorney?>>> fetchAttorneys({
     required int limit,
     required int offset,
   }) async {
@@ -26,6 +26,90 @@ class AttorneyRepositoryImpl extends AttorneyRepository {
       );
 
       return Right(attorneys);
+    } on DioException catch (error) {
+      final dioError = DioExceptions.fromDioError(error);
+      return Left(
+        Failure(
+          statusCode: dioError.statusCode,
+          message: dioError.message,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<Either<Failure, AttorneyProfile?>> fetchAttorneyProfile({
+    required String userId,
+  }) async {
+    try {
+      final profile = await _attorneyDatasource.fetchAttorneyProfile(
+        userId: userId,
+      );
+
+      return Right(profile);
+    } on DioException catch (error) {
+      final dioError = DioExceptions.fromDioError(error);
+      return Left(
+        Failure(
+          statusCode: dioError.statusCode,
+          message: dioError.message,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<Either<Failure, List<Education?>>> fetchEducations({
+    required String userId,
+  }) async {
+    try {
+      final educations = await _attorneyDatasource.fetchEducations(
+        userId: userId,
+      );
+
+      return Right(educations);
+    } on DioException catch (error) {
+      final dioError = DioExceptions.fromDioError(error);
+      return Left(
+        Failure(
+          statusCode: dioError.statusCode,
+          message: dioError.message,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<Either<Failure, List<AttorneyExperience?>>> fetchExperiences({
+    required String userId,
+  }) async {
+    try {
+      final experiences = await _attorneyDatasource.fetchExperiences(
+        userId: userId,
+      );
+
+      return Right(experiences);
+    } on DioException catch (error) {
+      final dioError = DioExceptions.fromDioError(error);
+      return Left(
+        Failure(
+          statusCode: dioError.statusCode,
+          message: dioError.message,
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<Either<Failure, List<Social?>>> fetchSocials({
+    required String userId,
+  }) async {
+    try {
+      final socials = await _attorneyDatasource.fetchSocials(
+        userId: userId,
+      );
+
+      return Right(socials);
     } on DioException catch (error) {
       final dioError = DioExceptions.fromDioError(error);
       return Left(

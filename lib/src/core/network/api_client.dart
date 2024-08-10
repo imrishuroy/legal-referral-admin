@@ -43,4 +43,25 @@ abstract class APIClient {
     @Query('limit') int limit,
     @Query('offset') int offset,
   );
+
+  @GET('/users/{userId}/profile')
+  Future<AttorneyProfile?> fetchAttorneyProfile(
+    @Path('userId') String userId,
+  );
+
+  @GET('/users/{userId}/educations')
+  Future<List<Education>> fetchEducations(
+    @Path('userId') String userId,
+  );
+
+  @GET('/users/{userId}/experiences')
+  Future<List<AttorneyExperience>> fetchExperiences(
+    @Path('userId') String userId,
+  );
+
+  @GET('/socials/{entityType}/{entityId}')
+  Future<List<Social?>> fetchSocials(
+    @Path('entityType') EntityType entityType,
+    @Path('entityId') String entityId,
+  );
 }

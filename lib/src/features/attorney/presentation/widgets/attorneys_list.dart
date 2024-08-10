@@ -1,3 +1,4 @@
+import 'package:aligned_dialog/aligned_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -54,6 +55,15 @@ class _AttorneysListState extends State<AttorneysList> {
         }
         return Expanded(
           child: PlutoGrid(
+            mode: PlutoGridMode.select,
+            onSelected: (PlutoGridOnSelectedEvent event) {
+              debugPrint('selected row : ${event.row?.sortIdx}');
+
+              _showProfileDialog(
+                context,
+                attorneys[event.row!.sortIdx],
+              );
+            },
             configuration: PlutoGridConfiguration(
               style: PlutoGridStyleConfig(
                 enableCellBorderVertical: false,
@@ -89,6 +99,30 @@ class _AttorneysListState extends State<AttorneysList> {
       },
     );
   }
+}
+
+Future<void> _showProfileDialog(
+  BuildContext context,
+  Attorney? attorney,
+) async {
+  return showGlobalDrawer(
+    duration: const Duration(seconds: 1),
+    direction: AxisDirection.right,
+    context: context,
+    builder: (ctx) => Scaffold(
+      backgroundColor: Colors.transparent,
+      body: Align(
+        alignment: Alignment.centerRight,
+        child: Container(
+          width: 400,
+          color: Colors.white,
+          child: attorney != null
+              ? AttorneyProfileWidget(userId: attorney.userId)
+              : const SizedBox.shrink(),
+        ),
+      ),
+    ),
+  );
 }
 
 PlutoRow _plutoRowFromAttorney({

@@ -1,3 +1,10 @@
 export 'entities/attorney.dart';
+export 'entities/attorney_experience.dart';
+export 'entities/attorney_profile.dart';
+export 'entities/education.dart';
+export 'entities/experience.dart';
+export 'entities/firm.dart';
+export 'entities/price.dart';
+export 'entities/social.dart';
 export 'repositories/attorney_repository.dart';
 export 'usecases/attorney_usecase.dart';

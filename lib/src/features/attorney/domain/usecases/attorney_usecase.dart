@@ -11,7 +11,7 @@ class AttorneyUsecase {
 
   final AttorneyRepository _attorneyRepository;
 
-  Future<Either<Failure, List<Attorney>>> fetchAttorneys({
+  Future<Either<Failure, List<Attorney?>>> fetchAttorneys({
     required int limit,
     required int offset,
   }) async {
@@ -21,5 +21,45 @@ class AttorneyUsecase {
     );
 
     return attorneys;
+  }
+
+  Future<Either<Failure, AttorneyProfile?>> fetchAttorneyProfile({
+    required String userId,
+  }) async {
+    final profile = await _attorneyRepository.fetchAttorneyProfile(
+      userId: userId,
+    );
+
+    return profile;
+  }
+
+  Future<Either<Failure, List<Education?>>> fetchEducations({
+    required String userId,
+  }) async {
+    final educations = await _attorneyRepository.fetchEducations(
+      userId: userId,
+    );
+
+    return educations;
+  }
+
+  Future<Either<Failure, List<AttorneyExperience?>>> fetchExperiences({
+    required String userId,
+  }) async {
+    final experiences = await _attorneyRepository.fetchExperiences(
+      userId: userId,
+    );
+
+    return experiences;
+  }
+
+  Future<Either<Failure, List<Social?>>> fetchSocials({
+    required String userId,
+  }) async {
+    final socials = await _attorneyRepository.fetchSocials(
+      userId: userId,
+    );
+
+    return socials;
   }
 }

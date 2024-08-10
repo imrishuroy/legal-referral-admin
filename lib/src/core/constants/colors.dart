@@ -11,12 +11,15 @@ class LegalReferralColors {
   static const Color transparent = Color(0x00000000);
   // Solid Colors
   static const Color lightGrey300 = Color(0xFFA8A4A8);
+  static const Color textGrey400 = Color.fromRGBO(143, 139, 143, 1);
+  static const Color textBlue100 = Color.fromRGBO(89, 158, 217, 1);
+  static const Color textGrey500 = Color.fromRGBO(151, 152, 158, 1);
   static const Color darkGrey400 = Color(0xFF8F8B8F);
   static const Color blue100 = Color(0xFF599ED9);
   static const Color yellow255 = Color(0xFFFFBC10);
   static const Color grey500 = Color(0xFF97989E);
   static const Color charcoalgrey500 = Color(0xFF757275);
-   static const Color tileFocus = Color(0xFFDCEEFB);
+  static const Color tileFocus = Color(0xFFDCEEFB);
   static const Color dustyWhite = Color(0xFFF7F7F7);
 
   // static const Color tileFocus = Color(0xFFDCEEFB);
@@ -24,8 +27,7 @@ class LegalReferralColors {
 
 //   static const Color dustyWhite = Color(0xFFF7F7F7);
   static const Color dustyOffWhite = Color(0xFFFFF8FF);
-    static const Color backgroundWhite255 = Color(0xFFFFFFFF);
-
+  static const Color backgroundWhite255 = Color(0xFFFFFFFF);
 
   static const Color textBlack = Color.fromRGBO(0, 0, 0, 1);
   static const Color textWhite450 = Color.fromRGBO(252, 252, 252, 1);
@@ -40,7 +42,6 @@ class LegalReferralColors {
   static const Color light = Color.fromRGBO(246, 246, 246, 1);
   static const Color dark = Color(0xFF272727);
   static const Color primaryBackground = Color.fromRGBO(239, 247, 253, 1);
-
 
   // Background Container colors
   static const Color containerWhite500 = Color.fromRGBO(255, 255, 255, 1);
