@@ -30,6 +30,17 @@ import '../../features/license_verification/domain/usecases/verification_usecase
     as _i641;
 import '../../features/license_verification/presentation/bloc/license_verification_bloc.dart'
     as _i787;
+import '../../features/referrals/data/data.dart' as _i26;
+import '../../features/referrals/data/datasources/referrals_datasource.dart'
+    as _i764;
+import '../../features/referrals/data/repositories/referrals_repository_impl.dart'
+    as _i843;
+import '../../features/referrals/domain/domain.dart' as _i86;
+import '../../features/referrals/domain/usecases/referrals_usecase.dart'
+    as _i492;
+import '../../features/referrals/presentation/bloc/referrals_bloc.dart'
+    as _i386;
+import '../network/api_client.dart' as _i557;
 import '../network/network.dart' as _i855;
 import 'api_client_module.dart' as _i430;
 
@@ -51,6 +62,8 @@ extension GetItInjectableX on _i174.GetIt {
         () => _i172.VerificationDataSource(apiClient: gh<_i855.APIClient>()));
     gh.singleton<_i764.AttorneyDatasource>(
         () => _i764.AttorneyDatasource(apiClient: gh<_i855.APIClient>()));
+    gh.singleton<_i764.ReferralsDatasource>(
+        () => _i764.ReferralsDatasource(apiClient: gh<_i557.APIClient>()));
     gh.lazySingleton<_i338.LicenseVerificationRepository>(() =>
         _i392.VerificationRepositoryImpl(
             verificationDataSource: gh<_i525.VerificationDataSource>()));
@@ -65,10 +78,17 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i928.AttorneyRepository>(() =>
         _i256.AttorneyRepositoryImpl(
             attorneyDatasource: gh<_i850.AttorneyDatasource>()));
+    gh.lazySingleton<_i86.ReferralsRepository>(() =>
+        _i843.ReferralsRepositoryImpl(
+            referralsDatasource: gh<_i26.ReferralsDatasource>()));
     gh.lazySingleton<_i446.AttorneyUsecase>(() => _i446.AttorneyUsecase(
         attorneyRepository: gh<_i928.AttorneyRepository>()));
+    gh.lazySingleton<_i492.ReferralsUsecase>(() => _i492.ReferralsUsecase(
+        referralsRepository: gh<_i86.ReferralsRepository>()));
     gh.factory<_i489.AttorneyBloc>(
         () => _i489.AttorneyBloc(attorneyUsecase: gh<_i928.AttorneyUsecase>()));
+    gh.factory<_i386.ReferralsBloc>(() =>
+        _i386.ReferralsBloc(referralsUsecase: gh<_i86.ReferralsUsecase>()));
     return this;
   }
 }

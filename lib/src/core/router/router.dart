@@ -3,10 +3,10 @@ import 'package:go_router/go_router.dart';
 import 'package:legal_referral_admin/src/features/attorney/presentation/pages/ads_page.dart';
 import 'package:legal_referral_admin/src/features/attorney/presentation/pages/attorney_page.dart';
 import 'package:legal_referral_admin/src/features/attorney/presentation/pages/faq_page.dart';
-import 'package:legal_referral_admin/src/features/attorney/presentation/pages/referrals_page.dart';
 import 'package:legal_referral_admin/src/features/auth/presentation/pages/signin_page.dart';
 import 'package:legal_referral_admin/src/features/auth/presentation/pages/splash_page.dart';
 import 'package:legal_referral_admin/src/features/license_verification/presentation/presentation.dart';
+import 'package:legal_referral_admin/src/features/referrals/presentation/presentation.dart';
 import 'package:legal_referral_admin/src/features/users/presentation/pages/users_page.dart';
 
 final _rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'parent');
