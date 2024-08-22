@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:legal_referral_admin/src/core/config/config.dart';
 import 'package:legal_referral_admin/src/features/attorney/domain/domain.dart';
 import 'package:legal_referral_admin/src/features/license_verification/domain/domain.dart';
+import 'package:legal_referral_admin/src/features/referrals/domain/domain.dart';
 import 'package:retrofit/retrofit.dart';
 
 part 'api_client.g.dart';
@@ -63,5 +64,24 @@ abstract class APIClient {
   Future<List<Social?>> fetchSocials(
     @Path('entityType') EntityType entityType,
     @Path('entityId') String entityId,
+  );
+
+  @GET('/lawyers')
+  Future<List<Lawyer>> fetchLawyers();
+
+  // referrals
+  @GET('/referrals/{userId}')
+  Future<List<Project>> fetchAllReferrals(
+    @Path('userId') String userId,
+  );
+
+  @GET('/referrals/completed/{userId}')
+  Future<List<Project>> fetchCompletedReferrals(
+    @Path('userId') String userId,
+  );
+
+  @GET('/referrals/active/{userId}')
+  Future<List<Project>> fetchActiveReferrals(
+    @Path('userId') String userId,
   );
 }

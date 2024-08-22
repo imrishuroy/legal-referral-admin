@@ -26,7 +26,6 @@ class AdaptivePageLayout extends StatelessWidget {
         bodyRatio: bodyRatio,
         primaryNavigation: SlotLayout(
           config: <Breakpoint, SlotLayoutConfig>{
-            /// navigation rail
             Breakpoints.large: SlotLayout.from(
               key: const Key('Monitor'),
               builder: (context) => SizedBox(
