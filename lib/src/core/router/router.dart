@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:legal_referral_admin/src/features/attorney/presentation/pages/ads_page.dart';
-import 'package:legal_referral_admin/src/features/attorney/presentation/pages/attorney_page.dart';
-import 'package:legal_referral_admin/src/features/attorney/presentation/pages/faq_page.dart';
-import 'package:legal_referral_admin/src/features/auth/presentation/pages/signin_page.dart';
-import 'package:legal_referral_admin/src/features/auth/presentation/pages/splash_page.dart';
+import 'package:legal_referral_admin/src/features/admin_users/presentation/presentation.dart';
+import 'package:legal_referral_admin/src/features/attorney/presentation/presentation.dart';
+import 'package:legal_referral_admin/src/features/auth/presentation/presentation.dart';
+import 'package:legal_referral_admin/src/features/faq/presentation/presentation.dart';
 import 'package:legal_referral_admin/src/features/license_verification/presentation/presentation.dart';
 import 'package:legal_referral_admin/src/features/referrals/presentation/presentation.dart';
-import 'package:legal_referral_admin/src/features/users/presentation/pages/users_page.dart';
 
 final _rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'parent');
 
@@ -104,10 +102,10 @@ class AppRouter {
       ),
       GoRoute(
         path: '/faq',
-        name: FaqPage.name,
+        name: FAQPage.name,
         parentNavigatorKey: _rootNavigatorKey,
         pageBuilder: (context, state) => CustomTransitionPage(
-          child: const FaqPage(
+          child: const FAQPage(
             currentIndex: 4,
           ),
           transitionDuration: const Duration(
@@ -116,6 +114,23 @@ class AppRouter {
           transitionsBuilder: (_, a, __, c) =>
               FadeTransition(opacity: a, child: c),
         ),
+        routes: [
+          GoRoute(
+            path: 'add-faq',
+            name: AddFAQpage.name,
+            parentNavigatorKey: _rootNavigatorKey,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              child: AddFAQpage(
+                args: state.extra as AddFaqPageArgs,
+              ),
+              transitionDuration: const Duration(
+                seconds: _routeAnimationDuration,
+              ),
+              transitionsBuilder: (_, a, __, c) =>
+                  FadeTransition(opacity: a, child: c),
+            ),
+          ),
+        ],
       ),
       GoRoute(
         path: '/users',

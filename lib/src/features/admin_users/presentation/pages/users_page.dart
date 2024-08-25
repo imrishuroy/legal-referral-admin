@@ -4,9 +4,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:legal_referral_admin/src/core/common_widgets/widgets.dart';
 import 'package:legal_referral_admin/src/core/constants/constants.dart';
 import 'package:legal_referral_admin/src/core/utils/drawer_util.dart';
-import 'package:legal_referral_admin/src/features/users/presentation/widgets/add_admin_dialog.dart';
-import 'package:legal_referral_admin/src/features/users/presentation/widgets/user_setting.dart';
-import 'package:legal_referral_admin/src/features/users/presentation/widgets/user_tile.dart';
+import 'package:legal_referral_admin/src/features/admin_users/presentation/widgets/add_admin_dialog.dart';
+import 'package:legal_referral_admin/src/features/admin_users/presentation/widgets/user_setting.dart';
+import 'package:legal_referral_admin/src/features/admin_users/presentation/widgets/user_tile.dart';
 
 class UsersPage extends StatelessWidget {
   const UsersPage({required this.currentIndex, super.key});
