@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:legal_referral_admin/src/core/config/config.dart';
 import 'package:legal_referral_admin/src/features/attorney/domain/domain.dart';
+import 'package:legal_referral_admin/src/features/faq/domain/domain.dart';
 import 'package:legal_referral_admin/src/features/license_verification/domain/domain.dart';
 import 'package:legal_referral_admin/src/features/referrals/domain/domain.dart';
 import 'package:retrofit/retrofit.dart';
@@ -84,4 +85,12 @@ abstract class APIClient {
   Future<List<Project>> fetchActiveReferrals(
     @Path('userId') String userId,
   );
+
+  @POST('/faqs')
+  Future<FAQ> createFAQ(
+    @Body() FAQ faq,
+  );
+
+  @GET('/faqs')
+  Future<List<FAQ>> fetchFAQs();
 }

@@ -62,7 +62,7 @@ class _LicenseVerificationPageState extends State<LicenseVerificationPage> {
                   backgroundColor: LegalReferralColors.backgroundWhite255,
                   body: Padding(
                     padding: EdgeInsets.symmetric(
-                      vertical: 20.w,
+                      vertical: 24.h,
                       horizontal: 24.w,
                     ),
                     child: Column(

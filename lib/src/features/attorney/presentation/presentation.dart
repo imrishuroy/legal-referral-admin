@@ -1,4 +1,5 @@
 export 'bloc/attorney_bloc.dart';
+export 'pages/ads_page.dart';
 export 'pages/attorney_page.dart';
 export 'widgets/attorney_education_section.dart';
 export 'widgets/attorney_experience.dart';

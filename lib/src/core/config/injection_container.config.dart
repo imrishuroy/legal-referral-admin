@@ -20,6 +20,12 @@ import '../../features/attorney/domain/domain.dart' as _i928;
 import '../../features/attorney/domain/usecases/attorney_usecase.dart' as _i446;
 import '../../features/attorney/presentation/bloc/attorney_bloc.dart' as _i489;
 import '../../features/auth/presentation/bloc/auth_bloc.dart' as _i797;
+import '../../features/faq/data/data.dart' as _i873;
+import '../../features/faq/data/datasources/faq_datasources.dart' as _i938;
+import '../../features/faq/data/repositories/faq_repository_impl.dart' as _i30;
+import '../../features/faq/domain/domain.dart' as _i832;
+import '../../features/faq/domain/usecases/faq_usecase.dart' as _i561;
+import '../../features/faq/presentation/bloc/faq_bloc.dart' as _i420;
 import '../../features/license_verification/data/data.dart' as _i525;
 import '../../features/license_verification/data/datasources/license_verification_datasource.dart'
     as _i172;
@@ -60,10 +66,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i797.AuthBloc>(() => _i797.AuthBloc());
     gh.singleton<_i172.VerificationDataSource>(
         () => _i172.VerificationDataSource(apiClient: gh<_i855.APIClient>()));
-    gh.singleton<_i764.AttorneyDatasource>(
-        () => _i764.AttorneyDatasource(apiClient: gh<_i855.APIClient>()));
     gh.singleton<_i764.ReferralsDatasource>(
         () => _i764.ReferralsDatasource(apiClient: gh<_i557.APIClient>()));
+    gh.singleton<_i764.AttorneyDatasource>(
+        () => _i764.AttorneyDatasource(apiClient: gh<_i855.APIClient>()));
+    gh.singleton<_i938.FAQDatasources>(
+        () => _i938.FAQDatasources(apiClient: gh<_i855.APIClient>()));
     gh.lazySingleton<_i338.LicenseVerificationRepository>(() =>
         _i392.VerificationRepositoryImpl(
             verificationDataSource: gh<_i525.VerificationDataSource>()));
@@ -71,6 +79,8 @@ extension GetItInjectableX on _i174.GetIt {
       () => aPIClientModule.baseUrl,
       instanceName: 'baseUrl',
     );
+    gh.lazySingleton<_i832.FAQRepository>(() =>
+        _i30.FAQRepositoryImpl(faqDatasources: gh<_i873.FAQDatasources>()));
     gh.lazySingleton<_i641.VerificationUsecase>(() => _i641.VerificationUsecase(
         verificationRepository: gh<_i338.LicenseVerificationRepository>()));
     gh.factory<_i787.VerificationBloc>(() => _i787.VerificationBloc(
@@ -81,6 +91,10 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i86.ReferralsRepository>(() =>
         _i843.ReferralsRepositoryImpl(
             referralsDatasource: gh<_i26.ReferralsDatasource>()));
+    gh.lazySingleton<_i561.FAQUsecase>(
+        () => _i561.FAQUsecase(faqRepository: gh<_i832.FAQRepository>()));
+    gh.factory<_i420.FAQBloc>(
+        () => _i420.FAQBloc(faqUsecase: gh<_i832.FAQUsecase>()));
     gh.lazySingleton<_i446.AttorneyUsecase>(() => _i446.AttorneyUsecase(
         attorneyRepository: gh<_i928.AttorneyRepository>()));
     gh.lazySingleton<_i492.ReferralsUsecase>(() => _i492.ReferralsUsecase(
