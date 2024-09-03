@@ -8,7 +8,7 @@ class VerificationUserShimmer extends StatelessWidget {
   Widget build(BuildContext context) {
     return CustomShimmer(
       child: Column(
-        children: List.generate(12, (index) {
+        children: List.generate(5, (index) {
           return CustomShimmer(
             child: Container(
               height: 120,

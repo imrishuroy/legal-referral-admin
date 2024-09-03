@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:legal_referral_admin/src/core/constants/constants.dart';
 
-class UserTile extends StatelessWidget {
-  const UserTile({
+class UserList extends StatelessWidget {
+  const UserList({
     super.key,
   });
 
@@ -16,9 +16,7 @@ class UserTile extends StatelessWidget {
       itemCount: 1,
       itemBuilder: (BuildContext context, int index) => ListTile(
         selected: true,
-
         selectedTileColor: LegalReferralColors.tileFocus,
-        // autofocus: true,
         splashColor: LegalReferralColors.lightBlueShade40,
         hoverColor: LegalReferralColors.transparent,
         onTap: () {},

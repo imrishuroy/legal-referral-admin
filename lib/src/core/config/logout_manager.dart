@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:legal_referral_admin/src/core/config/config.dart';
-import 'package:legal_referral_admin/src/core/router/router.dart';
+import 'package:legal_referral_admin/src/core/nav/router.dart';
 import 'package:legal_referral_admin/src/features/auth/presentation/presentation.dart';
 
 class LogoutManager {

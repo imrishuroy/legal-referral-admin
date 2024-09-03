@@ -30,19 +30,22 @@ class LicenseVerificationUserTile extends StatelessWidget {
             children: [
               Text(
                 name,
-                style: textTheme.titleLarge,
+                style: textTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
               ),
+              SizedBox(height: 4.h),
               Text(
                 user?.licenseNumber ?? '',
-                style: textTheme.titleLarge,
+                style: textTheme.bodyLarge,
               ),
               Text(
                 user?.issueState ?? '',
-                style: textTheme.titleLarge,
+                style: textTheme.bodyLarge,
               ),
               Text(
                 DateTimeUtil.getFormattedDate(user?.issueDate),
-                style: textTheme.titleLarge,
+                style: textTheme.bodyLarge,
               ),
               SizedBox(height: 16.h),
               Text(
