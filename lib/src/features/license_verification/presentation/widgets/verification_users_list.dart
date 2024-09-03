@@ -6,14 +6,12 @@ import 'package:legal_referral_admin/src/features/license_verification/presentat
 class VerificationUsersList extends StatefulWidget {
   const VerificationUsersList({
     required this.verificationBloc,
-    //required this.users,
     required this.onUserSelected,
     required this.currentTab,
     super.key,
   });
 
   final VerificationBloc verificationBloc;
-  //final List<LicenseVerificationUser?> users;
   final Function(int index) onUserSelected;
   final LicenseVerificationTab currentTab;
 
@@ -36,6 +34,9 @@ class _VerificationUsersListState extends State<VerificationUsersList> {
     return BlocBuilder<VerificationBloc, VerificationState>(
       bloc: widget.verificationBloc,
       builder: (context, state) {
+        if (state.status == LicenseVerificationStatus.loading) {
+          return const VerificationUserShimmer();
+        }
         return Expanded(
           child: ListView.separated(
             controller: _scrollController,

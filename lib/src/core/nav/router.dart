@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:legal_referral_admin/src/core/nav/nav.dart';
 import 'package:legal_referral_admin/src/features/admin_users/presentation/presentation.dart';
 import 'package:legal_referral_admin/src/features/attorney/presentation/presentation.dart';
 import 'package:legal_referral_admin/src/features/auth/presentation/presentation.dart';
@@ -43,11 +44,16 @@ class AppRouter {
         ),
       ),
       GoRoute(
-        path: '/verification',
+        path: RouteConstants.verification,
         name: LicenseVerificationPage.name,
         parentNavigatorKey: _rootNavigatorKey,
         pageBuilder: (context, state) => CustomTransitionPage(
-          child: const LicenseVerificationPage(currentIndex: 0),
+          child: const RootLayout(
+            currentIndex: 0,
+            child: LicenseVerificationPage(
+              currentIndex: 0,
+            ),
+          ),
           transitionDuration: const Duration(
             seconds: _routeAnimationDuration,
           ),
@@ -56,12 +62,13 @@ class AppRouter {
         ),
       ),
       GoRoute(
-        path: '/attorneys',
+        path: RouteConstants.attorneys,
         name: AttorneyPage.name,
         parentNavigatorKey: _rootNavigatorKey,
         pageBuilder: (context, state) => CustomTransitionPage(
-          child: const AttorneyPage(
+          child: const RootLayout(
             currentIndex: 1,
+            child: AttorneyPage(),
           ),
           transitionDuration: const Duration(
             seconds: _routeAnimationDuration,
@@ -71,12 +78,15 @@ class AppRouter {
         ),
       ),
       GoRoute(
-        path: '/referrals',
+        path: RouteConstants.referrals,
         name: ReferralsPage.name,
         parentNavigatorKey: _rootNavigatorKey,
         pageBuilder: (context, state) => CustomTransitionPage(
-          child: const ReferralsPage(
+          child: const RootLayout(
             currentIndex: 2,
+            child: ReferralsPage(
+              currentIndex: 2,
+            ),
           ),
           transitionDuration: const Duration(
             seconds: _routeAnimationDuration,
@@ -86,12 +96,13 @@ class AppRouter {
         ),
       ),
       GoRoute(
-        path: '/ads',
+        path: RouteConstants.ads,
         name: AdsPage.name,
         parentNavigatorKey: _rootNavigatorKey,
         pageBuilder: (context, state) => CustomTransitionPage(
-          child: const AdsPage(
+          child: const RootLayout(
             currentIndex: 3,
+            child: AdsPage(),
           ),
           transitionDuration: const Duration(
             seconds: _routeAnimationDuration,
@@ -101,12 +112,13 @@ class AppRouter {
         ),
       ),
       GoRoute(
-        path: '/faq',
+        path: RouteConstants.faq,
         name: FAQPage.name,
         parentNavigatorKey: _rootNavigatorKey,
         pageBuilder: (context, state) => CustomTransitionPage(
-          child: const FAQPage(
+          child: const RootLayout(
             currentIndex: 4,
+            child: FAQPage(),
           ),
           transitionDuration: const Duration(
             seconds: _routeAnimationDuration,
@@ -120,8 +132,11 @@ class AppRouter {
             name: AddFAQpage.name,
             parentNavigatorKey: _rootNavigatorKey,
             pageBuilder: (context, state) => CustomTransitionPage(
-              child: AddFAQpage(
-                args: state.extra as AddFaqPageArgs,
+              child: RootLayout(
+                currentIndex: 4,
+                child: AddFAQpage(
+                  args: state.extra as AddFaqPageArgs,
+                ),
               ),
               transitionDuration: const Duration(
                 seconds: _routeAnimationDuration,

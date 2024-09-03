@@ -18,29 +18,26 @@ class CustomChip extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onTap,
-      child: SizedBox(
-        height: 33.h,
-        child: Chip(
-          visualDensity: const VisualDensity(vertical: -4),
-          label: Text(
-            label,
-            style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                  color: isSelected
-                      ? LegalReferralColors.blue100
-                      : LegalReferralColors.darkGrey400,
-                ),
-          ),
-          backgroundColor: Colors.white,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(64.r),
-            side: BorderSide(
-              color: isSelected
-                  ? LegalReferralColors.blue100
-                  : LegalReferralColors.darkGrey400,
-            ),
-          ),
-          labelPadding: EdgeInsets.zero,
+      child: Chip(
+        visualDensity: const VisualDensity(vertical: -4),
+        label: Text(
+          label,
+          style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                color: isSelected
+                    ? LegalReferralColors.blue100
+                    : LegalReferralColors.darkGrey400,
+              ),
         ),
+        backgroundColor: Colors.white,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(64.r),
+          side: BorderSide(
+            color: isSelected
+                ? LegalReferralColors.blue100
+                : LegalReferralColors.darkGrey400,
+          ),
+        ),
+        labelPadding: EdgeInsets.zero,
       ),
     );
   }

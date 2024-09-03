@@ -13,6 +13,7 @@ class ReferralDetails extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final width = MediaQuery.of(context).size.width;
     return BlocBuilder<ReferralsBloc, ReferralsState>(
       bloc: referralsBloc,
       builder: (context, state) {
@@ -48,7 +49,15 @@ class ReferralDetails extends StatelessWidget {
             ),
           );
         }
-        return const SizedBox.shrink();
+        return SizedBox(
+          width: width / 3 - 16.h,
+          child: Center(
+            child: Text(
+              'Select a referral to view details',
+              style: Theme.of(context).textTheme.bodyLarge,
+            ),
+          ),
+        );
       },
     );
   }

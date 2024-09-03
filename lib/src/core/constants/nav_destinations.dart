@@ -30,10 +30,10 @@ List<NavigationRailDestination> navRailDestination = [
   ),
   const NavigationRailDestination(
     icon: SvgIcon(
-      icon: IconStringConstants.referral,
+      icon: IconStringConstants.referrals,
     ),
     selectedIcon: SvgIcon(
-      icon: IconStringConstants.referral,
+      icon: IconStringConstants.referrals,
       iconColor: LegalReferralColors.blue100,
     ),
     label: Text('Referrals'),
@@ -97,10 +97,10 @@ List<BottomNavigationBarItem> bottomNavBarItems = [
   ),
   const BottomNavigationBarItem(
     icon: SvgIcon(
-      icon: IconStringConstants.referral,
+      icon: IconStringConstants.referrals,
     ),
     activeIcon: SvgIcon(
-      icon: IconStringConstants.referral,
+      icon: IconStringConstants.referrals,
       iconColor: LegalReferralColors.blue100,
     ),
     label: 'Referrals',
