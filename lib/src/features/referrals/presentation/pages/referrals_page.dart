@@ -37,16 +37,22 @@ class _ReferralsPageState extends State<ReferralsPage> {
       builder: (context, state) {
         return Row(
           children: [
-            LawyersList(
-              referralsBloc: _referralsBloc,
+            Expanded(
+              child: LawyersList(
+                referralsBloc: _referralsBloc,
+              ),
             ),
             const VerticalDivider(),
-            ReferralsList(
-              referralsBloc: _referralsBloc,
+            Expanded(
+              child: ReferralsList(
+                referralsBloc: _referralsBloc,
+              ),
             ),
             const VerticalDivider(),
-            ReferralDetails(
-              referralsBloc: _referralsBloc,
+            Expanded(
+              child: ReferralDetails(
+                referralsBloc: _referralsBloc,
+              ),
             ),
           ],
         );

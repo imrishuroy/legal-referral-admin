@@ -86,9 +86,11 @@ class _LawyersListState extends State<LawyersList> {
                                   fontSize: 14,
                                 ),
                               ),
-                              subtitle: Text(
-                                '${lawyer.referralCount} referrals',
-                                style: const TextStyle(
+                              subtitle: const Text(
+                                // TODO: fix this
+                                // '${lawyer.referralCount} referrals',
+                                '1 referrals',
+                                style: TextStyle(
                                   fontSize: 12,
                                   color: Colors.grey,
                                 ),

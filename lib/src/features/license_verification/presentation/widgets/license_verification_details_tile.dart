@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:legal_referral_admin/src/core/common_widgets/svg_icon.dart';
 import 'package:legal_referral_admin/src/core/common_widgets/widgets.dart';
+import 'package:legal_referral_admin/src/core/config/config.dart';
 import 'package:legal_referral_admin/src/core/constants/constants.dart';
 import 'package:legal_referral_admin/src/core/utils/utils.dart';
 import 'package:legal_referral_admin/src/features/license_verification/domain/domain.dart';
 import 'package:legal_referral_admin/src/features/license_verification/presentation/presentation.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class LicenseVerificationDetailsTile extends StatelessWidget {
   const LicenseVerificationDetailsTile({
@@ -27,6 +30,38 @@ class LicenseVerificationDetailsTile extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              'Details',
+              style: Theme.of(context).textTheme.headlineLarge,
+            ),
+            TextButton.icon(
+              onPressed: () => _launchUrl(user?.licenseUrl),
+              label: const Padding(
+                padding: EdgeInsets.only(right: 8),
+                child: Text('View License'),
+              ),
+              style: TextButton.styleFrom(
+                padding: EdgeInsets.symmetric(
+                  vertical: 8.h,
+                ),
+                splashFactory: NoSplash.splashFactory,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8.r),
+                ),
+              ),
+              icon: Padding(
+                padding: EdgeInsets.only(left: 8.w),
+                child: const SvgIcon(
+                  icon: IconStringConstants.file,
+                ),
+              ),
+            ),
+          ],
+        ),
+        SizedBox(height: 16.h),
         Row(
           children: [
             Text(
@@ -127,5 +162,18 @@ class LicenseVerificationDetailsTile extends StatelessWidget {
         ),
       ],
     );
+  }
+
+  Future<void> _launchUrl(String? url) async {
+    if (url == null || Uri.tryParse(url) == null) {
+      return;
+    }
+
+    final uri = Uri.parse(url);
+    try {
+      await launchUrl(uri);
+    } catch (error) {
+      AppLogger.error('Error launching url: $error');
+    }
   }
 }

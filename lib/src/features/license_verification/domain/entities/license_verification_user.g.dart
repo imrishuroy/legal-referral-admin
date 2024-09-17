@@ -22,6 +22,7 @@ _$LicenseVerificationUserImpl _$$LicenseVerificationUserImplFromJson(
       licenseId: (json['license_id'] as num?)?.toInt(),
       joinDate: _$JsonConverterFromJson<String, DateTime?>(
           json['join_date'], const DateTimeConverter().fromJson),
+      licenseUrl: json['license_url'] as String?,
     );
 
 Map<String, dynamic> _$$LicenseVerificationUserImplToJson(

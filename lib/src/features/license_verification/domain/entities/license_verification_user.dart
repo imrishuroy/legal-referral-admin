@@ -22,6 +22,7 @@ class LicenseVerificationUser with _$LicenseVerificationUser {
     @DateTimeConverter()
     @JsonKey(name: 'join_date', includeToJson: false)
     DateTime? joinDate,
+    @JsonKey(name: 'license_url', includeToJson: false) String? licenseUrl,
   }) = _LicenseVerificationUser;
 
   factory LicenseVerificationUser.fromJson(Map<String, dynamic> json) =>

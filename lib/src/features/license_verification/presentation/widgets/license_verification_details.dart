@@ -50,11 +50,6 @@ class _LicenseVerificationDetailsState
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                'Details',
-                style: Theme.of(context).textTheme.headlineLarge,
-              ),
-              SizedBox(height: 16.h),
               LicenseVerificationDetailsTile(
                 tab: selectedTab,
                 user: user,

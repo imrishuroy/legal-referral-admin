@@ -66,12 +66,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i797.AuthBloc>(() => _i797.AuthBloc());
     gh.singleton<_i172.VerificationDataSource>(
         () => _i172.VerificationDataSource(apiClient: gh<_i855.APIClient>()));
+    gh.singleton<_i938.FAQDatasources>(
+        () => _i938.FAQDatasources(apiClient: gh<_i855.APIClient>()));
     gh.singleton<_i764.ReferralsDatasource>(
         () => _i764.ReferralsDatasource(apiClient: gh<_i557.APIClient>()));
     gh.singleton<_i764.AttorneyDatasource>(
         () => _i764.AttorneyDatasource(apiClient: gh<_i855.APIClient>()));
-    gh.singleton<_i938.FAQDatasources>(
-        () => _i938.FAQDatasources(apiClient: gh<_i855.APIClient>()));
     gh.lazySingleton<_i338.LicenseVerificationRepository>(() =>
         _i392.VerificationRepositoryImpl(
             verificationDataSource: gh<_i525.VerificationDataSource>()));
