@@ -45,6 +45,8 @@ mixin _$LicenseVerificationUser {
   @DateTimeConverter()
   @JsonKey(name: 'join_date', includeToJson: false)
   DateTime? get joinDate => throw _privateConstructorUsedError;
+  @JsonKey(name: 'license_url', includeToJson: false)
+  String? get licenseUrl => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -71,7 +73,8 @@ abstract class $LicenseVerificationUserCopyWith<$Res> {
       @JsonKey(name: 'license_id', includeToJson: false) int? licenseId,
       @DateTimeConverter()
       @JsonKey(name: 'join_date', includeToJson: false)
-      DateTime? joinDate});
+      DateTime? joinDate,
+      @JsonKey(name: 'license_url', includeToJson: false) String? licenseUrl});
 }
 
 /// @nodoc
@@ -99,6 +102,7 @@ class _$LicenseVerificationUserCopyWithImpl<$Res,
     Object? avatarUrl = freezed,
     Object? licenseId = freezed,
     Object? joinDate = freezed,
+    Object? licenseUrl = freezed,
   }) {
     return _then(_value.copyWith(
       firstName: freezed == firstName
@@ -145,6 +149,10 @@ class _$LicenseVerificationUserCopyWithImpl<$Res,
           ? _value.joinDate
           : joinDate // ignore: cast_nullable_to_non_nullable
               as DateTime?,
+      licenseUrl: freezed == licenseUrl
+          ? _value.licenseUrl
+          : licenseUrl // ignore: cast_nullable_to_non_nullable
+              as String?,
     ) as $Val);
   }
 }
@@ -171,7 +179,8 @@ abstract class _$$LicenseVerificationUserImplCopyWith<$Res>
       @JsonKey(name: 'license_id', includeToJson: false) int? licenseId,
       @DateTimeConverter()
       @JsonKey(name: 'join_date', includeToJson: false)
-      DateTime? joinDate});
+      DateTime? joinDate,
+      @JsonKey(name: 'license_url', includeToJson: false) String? licenseUrl});
 }
 
 /// @nodoc
@@ -198,6 +207,7 @@ class __$$LicenseVerificationUserImplCopyWithImpl<$Res>
     Object? avatarUrl = freezed,
     Object? licenseId = freezed,
     Object? joinDate = freezed,
+    Object? licenseUrl = freezed,
   }) {
     return _then(_$LicenseVerificationUserImpl(
       firstName: freezed == firstName
@@ -244,6 +254,10 @@ class __$$LicenseVerificationUserImplCopyWithImpl<$Res>
           ? _value.joinDate
           : joinDate // ignore: cast_nullable_to_non_nullable
               as DateTime?,
+      licenseUrl: freezed == licenseUrl
+          ? _value.licenseUrl
+          : licenseUrl // ignore: cast_nullable_to_non_nullable
+              as String?,
     ));
   }
 }
@@ -264,7 +278,8 @@ class _$LicenseVerificationUserImpl implements _LicenseVerificationUser {
       @JsonKey(name: 'license_id', includeToJson: false) this.licenseId,
       @DateTimeConverter()
       @JsonKey(name: 'join_date', includeToJson: false)
-      this.joinDate});
+      this.joinDate,
+      @JsonKey(name: 'license_url', includeToJson: false) this.licenseUrl});
 
   factory _$LicenseVerificationUserImpl.fromJson(Map<String, dynamic> json) =>
       _$$LicenseVerificationUserImplFromJson(json);
@@ -304,10 +319,13 @@ class _$LicenseVerificationUserImpl implements _LicenseVerificationUser {
   @DateTimeConverter()
   @JsonKey(name: 'join_date', includeToJson: false)
   final DateTime? joinDate;
+  @override
+  @JsonKey(name: 'license_url', includeToJson: false)
+  final String? licenseUrl;
 
   @override
   String toString() {
-    return 'LicenseVerificationUser(firstName: $firstName, lastName: $lastName, licenseNumber: $licenseNumber, licenseName: $licenseName, issueDate: $issueDate, issueState: $issueState, userId: $userId, practiceLocation: $practiceLocation, avatarUrl: $avatarUrl, licenseId: $licenseId, joinDate: $joinDate)';
+    return 'LicenseVerificationUser(firstName: $firstName, lastName: $lastName, licenseNumber: $licenseNumber, licenseName: $licenseName, issueDate: $issueDate, issueState: $issueState, userId: $userId, practiceLocation: $practiceLocation, avatarUrl: $avatarUrl, licenseId: $licenseId, joinDate: $joinDate, licenseUrl: $licenseUrl)';
   }
 
   @override
@@ -335,7 +353,9 @@ class _$LicenseVerificationUserImpl implements _LicenseVerificationUser {
             (identical(other.licenseId, licenseId) ||
                 other.licenseId == licenseId) &&
             (identical(other.joinDate, joinDate) ||
-                other.joinDate == joinDate));
+                other.joinDate == joinDate) &&
+            (identical(other.licenseUrl, licenseUrl) ||
+                other.licenseUrl == licenseUrl));
   }
 
   @JsonKey(ignore: true)
@@ -352,7 +372,8 @@ class _$LicenseVerificationUserImpl implements _LicenseVerificationUser {
       practiceLocation,
       avatarUrl,
       licenseId,
-      joinDate);
+      joinDate,
+      licenseUrl);
 
   @JsonKey(ignore: true)
   @override
@@ -387,7 +408,9 @@ abstract class _LicenseVerificationUser implements LicenseVerificationUser {
       @JsonKey(name: 'license_id', includeToJson: false) final int? licenseId,
       @DateTimeConverter()
       @JsonKey(name: 'join_date', includeToJson: false)
-      final DateTime? joinDate}) = _$LicenseVerificationUserImpl;
+      final DateTime? joinDate,
+      @JsonKey(name: 'license_url', includeToJson: false)
+      final String? licenseUrl}) = _$LicenseVerificationUserImpl;
 
   factory _LicenseVerificationUser.fromJson(Map<String, dynamic> json) =
       _$LicenseVerificationUserImpl.fromJson;
@@ -427,6 +450,9 @@ abstract class _LicenseVerificationUser implements LicenseVerificationUser {
   @DateTimeConverter()
   @JsonKey(name: 'join_date', includeToJson: false)
   DateTime? get joinDate;
+  @override
+  @JsonKey(name: 'license_url', includeToJson: false)
+  String? get licenseUrl;
   @override
   @JsonKey(ignore: true)
   _$$LicenseVerificationUserImplCopyWith<_$LicenseVerificationUserImpl>
